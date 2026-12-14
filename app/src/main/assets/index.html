@@ -1,0 +1,22 @@
+<!doctype html><html lang="fa"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><style>
+*{box-sizing:border-box;user-select:none;touch-action:none}body{margin:0;overflow:hidden;font-family:sans-serif;color:#fff;background:#000}
+canvas{display:block}.b{position:fixed;border:2px solid #fff8;background:#14313b99;color:#fff;border-radius:50%;width:56px;height:56px;font-size:12px;display:flex;align-items:center;justify-content:center}
+#menu{position:fixed;inset:0;direction:rtl;text-shadow:0 1px 3px #000}#top{position:absolute;top:12px;right:20px;left:20px;display:flex;gap:16px;align-items:center}#top b{font-size:34px;color:#f2b134}
+#nick,#stats{background:#14313bcc;border:0;border-right:4px solid #f2b134;color:#fff;padding:8px 12px}#nick{width:150px;touch-action:auto;user-select:text}
+#side{position:absolute;right:20px;top:35%;display:flex;flex-direction:column;gap:10px}#side button{width:110px;padding:12px;background:#14313bdd;color:#fff;border:1px solid #fff5}
+.panel{display:none;position:absolute;left:20px;top:25%;width:240px;padding:8px 14px;background:#14313bee}.panel label{display:flex;justify-content:space-between;align-items:center;margin:12px 0}input[type=range]{width:120px;touch-action:auto}
+#go{position:absolute;left:24px;bottom:20px;width:200px;padding:16px;font-size:22px;font-weight:bold;background:#f2b134;border:0;border-radius:4px}#count{position:absolute;top:20%;width:100%;text-align:center;font-size:72px;color:#f2b134;pointer-events:none}
+#hud,#end{display:none}#info{position:fixed;top:8px;left:30%;right:30%;text-align:center;text-shadow:0 1px 3px #000;direction:rtl}
+#map{position:fixed;top:8px;right:8px;border:2px solid #fff8}#hp{position:fixed;bottom:10px;left:35%;width:30%;height:10px;background:#0008}#hp i{display:block;height:100%;background:#eee}
+#gun{position:fixed;bottom:26px;left:35%;width:30%;text-align:center;background:#0007;padding:5px}
+#x{position:fixed;left:50%;top:50%;width:14px;height:14px;margin:-7px;border:2px solid #fff;border-radius:50%}
+#joy{position:fixed;left:40px;bottom:40px;width:120px;height:120px;border-radius:50%;border:2px solid #fff6}#knob{position:absolute;left:33px;top:33px;width:50px;height:50px;border-radius:50%;background:#fff8}
+#end{position:fixed;inset:0;background:#000b;text-align:center;padding-top:25vh;font-size:30px;direction:rtl}</style></head><body>
+<div id="menu"><div id="top"><b>طوفان</b><input id="nick" maxlength="14" placeholder="نام بازیکن"><span id="stats"></span></div>
+<div id="side"><button data-p="wardrobe">کمد لباس</button><button data-p="settings">تنظیمات</button></div>
+<div class="panel" id="wardrobe"><label>رنگ پوست<input type="color" id="skin" value="#d9a47c"></label><label>لباس<input type="color" id="shirt" value="#4d6b3c"></label><label>شلوار<input type="color" id="pants" value="#3b3a36"></label><label>کلاه<input type="color" id="helm" value="#f2b134"></label></div><div class="panel" id="settings"><label>صدای بازی<input type="range" id="sv" min="0" max="1" step="0.1" value="1"></label><label>موسیقی<input type="range" id="mv" min="0" max="1" step="0.1" value="1"></label><label>حساسیت دوربین<input type="range" id="sens" min="0.4" max="2" step="0.1" value="1"></label></div><div id="count"></div><button id="go">شروع بازی</button></div>
+<div id="hud"><div id="info"></div><canvas id="map" width="120" height="120"></canvas><div id="x"></div><div id="gun"></div><div id="hp"><i></i></div><div id="joy"><div id="knob"></div></div>
+<button class="b" id="fire" style="right:30px;bottom:80px;width:80px;height:80px">شلیک</button><button class="b" id="fire2" style="left:24px;top:30%">شلیک</button>
+<button class="b" id="ads" style="right:30px;bottom:180px">نشانه</button><button class="b" id="jump" style="right:125px;bottom:110px">پرش</button><button class="b" id="crouch" style="right:125px;bottom:40px">نشستن</button>
+<button class="b" id="reload" style="right:195px;bottom:20px">خشاب</button><button class="b" id="swap" style="right:195px;bottom:90px">تعویض</button><button class="b" id="heal" style="left:200px;bottom:20px">درمان</button></div>
+<div id="end"></div><script src="three.min.js"></script><script src="game.js"></script></body></html>
